@@ -1,0 +1,4 @@
+interface:
+  display_name: "更新 Loom 專案"
+  short_description: "更新專案狀態、進度與下一步，並同步總索引及檢查資料一致性"
+  default_prompt: "使用 $project-update 更新指定的 Loom 專案，保留既有紀錄並同步驗證專案索引。"

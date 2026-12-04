@@ -1,0 +1,4 @@
+interface:
+  display_name: "Loom 工作開始與收尾"
+  short_description: "開始時找回專案脈絡，收尾時更新進度並保存有來源的經驗與決策"
+  default_prompt: "使用 $work-session 協助我開始或收尾目前的 Loom 工作。"

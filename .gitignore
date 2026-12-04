@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+*.pem
+*.key
+# Real data belongs in a separate private workspace. Ignore does not untrack files.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "記錄經驗與觀察"
+  short_description: "保存目前對話與指定來源中的經驗、決策及偏好，建立可追溯觀察"
+  default_prompt: "請使用 $memory-capture 整理本次經驗與來源，保存事件及候選觀察。"

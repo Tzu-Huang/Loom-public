@@ -1,0 +1,4 @@
+interface:
+  display_name: "提煉長期知識"
+  short_description: "比較累積觀察與既有知識，依證據合併長期文件並回報處理結果"
+  default_prompt: "請使用 $memory-reflect 提煉 pending 觀察，合併適當文件並回報結果。"
