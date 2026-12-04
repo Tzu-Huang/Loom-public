@@ -7,8 +7,9 @@
 每次重新解釋專案現況很費力。Loom 讓 agent 從規則、專案摘要逐層找到原始證據，
 把值得保留的觀察存成 Markdown，保留來源與不確定性。
 
-此版本是使用虛構資料的本機候選，Loom 原創部分採 [MIT 授權](LICENSE)。
-遠端 CI 與發布仍待完成，來源與授權範圍詳見 [NOTICE](NOTICE.md)。
+此公開模板使用虛構資料，Loom 原創部分採 [MIT 授權](LICENSE)。
+驗證狀態見 [CI 執行結果](https://github.com/Tzu-Huang/Loom-public/actions/workflows/ci.yml)，
+來源與授權範圍詳見 [NOTICE](NOTICE.md)。
 
 ## 運作方式
 

@@ -49,6 +49,7 @@ def anchors(text):
 
 
 def links(root, files):
+    root = no_links(root).resolve()
     findings = []
     for name, data in files.items():
         if not name.endswith(".md"):

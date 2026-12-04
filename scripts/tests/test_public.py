@@ -21,7 +21,7 @@ class PublicTests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
-        self.base = Path(self.temp.name)
+        self.base = Path(self.temp.name).resolve()
         self.root = self.base / "source"
         (self.root / "scripts").mkdir(parents=True)
         (self.root / "scripts/example.py").write_bytes(b"print('example')\r\n")
@@ -93,6 +93,22 @@ class PublicTests(unittest.TestCase):
             self.addCleanup(lambda: os.rmdir(link) if link.exists() else None)
         else:
             link.symlink_to(target, target_is_directory=True)
+
+    @unittest.skipUnless(os.name == "nt", "Windows short-name aliases only")
+    def test_windows_short_alias_cannot_bypass_overlap_guard(self):
+        import ctypes
+        folder = self.base / "long directory name for alias regression"
+        folder.mkdir()
+        buffer = ctypes.create_unicode_buffer(32768)
+        length = ctypes.windll.kernel32.GetShortPathNameW(str(folder), buffer, len(buffer))
+        self.assertTrue(0 < length < len(buffer), "Cannot inspect Windows path alias")
+        alias = Path(buffer.value)
+        if alias == folder:
+            self.skipTest("8.3 alias creation disabled on this volume")
+        for output in [alias, alias / "nested"]:
+            with self.subTest(output=output), self.assertRaises(ValueError):
+                export.destination(folder, output)
+        self.assertEqual(list(folder.iterdir()), [])
 
     def test_linked_source_and_output_parent_rejected(self):
         outside = self.base / "outside"

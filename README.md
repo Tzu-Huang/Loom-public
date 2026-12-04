@@ -8,8 +8,9 @@ Repeatedly explaining a project's state is expensive. Loom gives an agent a
 small navigation path through rules, project summaries and original evidence.
 Useful observations stay in Markdown, with sources and explicit uncertainty.
 
-This is a local candidate with fictional data, provided under the [MIT License](LICENSE).
-Remote CI and publication are pending; see [source and publication status](NOTICE.md).
+This public template uses fictional data and is provided under the [MIT License](LICENSE).
+See [CI results](https://github.com/Tzu-Huang/Loom-public/actions/workflows/ci.yml)
+and [source and license information](NOTICE.md).
 
 ## How it works
 

@@ -25,7 +25,7 @@ class MemoryTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
-        self.root = Path(self.tmp.name)
+        self.root = Path(self.tmp.name).resolve()
         self.store = m.Store(self.root)
         self.source = self.root / "source.md"
         self.source.write_text("合成來源，非真實個人事實。\n", encoding="utf-8")

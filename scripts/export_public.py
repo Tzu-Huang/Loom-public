@@ -124,7 +124,7 @@ def snapshot(root, manifest):
 
 def destination(root, output):
     root = no_links(root).resolve()
-    output = no_links(output)
+    output = no_links(output).resolve()
     require(not output.is_relative_to(root) and not root.is_relative_to(output), "Overlapping destination")
     require(not output.exists() or (output.is_dir() and not any(output.iterdir())),
             "Destination must be absent or empty")

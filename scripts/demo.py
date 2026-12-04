@@ -26,7 +26,7 @@ def operation(store, number, kind="capture", **fields):
 
 def run(source):
     with tempfile.TemporaryDirectory(prefix="loom-demo-") as temp:
-        root = Path(temp) / "workspace"
+        root = (Path(temp) / "workspace").resolve()
         initialize(source, root)
         with redirect_stdout(StringIO()):
             expect(sync.main(["--root", str(root), "--check"]) == 0, "Index mismatch")

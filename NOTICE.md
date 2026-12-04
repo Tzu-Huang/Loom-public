@@ -3,7 +3,9 @@
 Loom's original code and documentation are provided under the [MIT License](LICENSE).
 This grant does not relicense external projects referenced by this documentation.
 
-This is a local candidate. Remote CI and publication are still pending.
+The public repository is [Tzu-Huang/Loom-public](https://github.com/Tzu-Huang/Loom-public).
+Check [CI runs](https://github.com/Tzu-Huang/Loom-public/actions/workflows/ci.yml)
+for the validation status of a particular commit.
 
 Loom's file-based context layout and capture/reflection concepts were informed
 by [Exocortex](https://github.com/Hangghost/Exocortex/tree/a8cfc91820692a50a967f5619cf8cc980375007f).
