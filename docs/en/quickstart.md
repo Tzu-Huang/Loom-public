@@ -15,15 +15,14 @@ authenticity guarantee. See [publication status](../../NOTICE.md).
 ## Verify and demonstrate
 
 ```sh
-python -B scripts/check_public.py
+python -B scripts/check_public.py --allow-git
 python -B -m unittest discover -s scripts/tests
 python -B scripts/demo.py
 ```
 
 The checker reports `checks: pass` plus a receipt hash. The tests must report
-`OK`; do not treat failed or skipped required checks as passing. If running from
-a future Git checkout, add `--allow-git` to the checker to allow only its root
-Git metadata. Keep the exported line endings (the included .gitattributes uses LF).
+`OK`; do not treat failed or skipped required checks as passing. The command includes `--allow-git` to permit root Git metadata in a clone;
+it also works in a distribution without Git metadata. Keep the exported line endings (the included .gitattributes uses LF).
 
 The demo emits this stable summary, with JSON key order immaterial:
 

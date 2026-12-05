@@ -14,14 +14,14 @@ Windows 或 Linux，Python 3.10 以上。本機 demo 不需要 pip 套件、Git�
 ## 驗證與示範
 
 ```sh
-python -B scripts/check_public.py
+python -B scripts/check_public.py --allow-git
 python -B -m unittest discover -s scripts/tests
 python -B scripts/demo.py
 ```
 
 Checker 回報 `checks: pass` 及 receipt hash，測試須回報 `OK`。
-失敗或略過的必要項目不能視為通過。未來若從 Git checkout 執行，checker 加上
-`--allow-git`，只允許根目錄 Git metadata。保留匯出的換行格式，內附 .gitattributes 使用 LF。
+失敗或略過的必要項目不能視為通過。指令已包含 `--allow-git`，允許 clone 的根目錄 Git metadata，
+也可用於沒有 Git metadata 的匯出版本。保留匯出的換行格式，內附 .gitattributes 使用 LF。
 
 Demo 的固定摘要如下，JSON key 順序不影響結果：
 
